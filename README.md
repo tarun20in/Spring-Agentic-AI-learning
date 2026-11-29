@@ -13,7 +13,7 @@ Hands-on 4-week local AI/ML engineering lab tailored for an Enterprise Java Arch
 | Folder | Topic | Status |
 |---|---|---|
 | `week-1-claim-extractor/` | Spring Boot 3.5 + Spring AI 1.0 + LM Studio: Structured `ClaimIntakeDto` extraction, prompt-injection guardrails, deterministic Java triage & JUnit tests | Completed (see `WEEK-1-NOTES.md` & `docs/week1-steps-1-to-5-architecture.jpg`) |
-| `week-2-policy-rag/` | Enterprise RAG over Insurance Policies with Docker PostgreSQL (`pgvector`) + `policyId` metadata isolation | In Progress (Step 1 `docker-compose.yml` ready) |
+| `week-2-policy-rag/` | Enterprise RAG over Insurance Policies (`.txt` + 40-page `.pdf`) with Docker PostgreSQL (`pgvector`), `QuestionAnswerAdvisor` & `policyId` metadata isolation | Completed (see `WEEK-2-NOTES.md` & `docs/week2-steps-1-to-4-architecture.jpg`) |
 
 ## Quick Start
 ### Week 1
