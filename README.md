@@ -1,0 +1,30 @@
+# AI/ML Learning Lab — Java Architect Transition
+
+Hands-on 4-week local AI/ML engineering lab tailored for an Enterprise Java Architect (Insurance domain), running **100% locally with zero cloud cost**.
+
+## Prerequisites (To Run on Any Machine)
+- **Java 17+** & **Maven 3.9+**
+- **Docker Desktop** (for `pgvector` in Week 2+)
+- **LM Studio** running Local Server on `http://127.0.0.1:1234` with:
+  - Chat LLM: `qwen2.5-vl-7b-instruct` (GGUF `Q4_K_M`)
+  - Embedding Model (Week 2+): `text-embedding-nomic-embed-text-v1.5` (GGUF)
+
+## Modules
+| Folder | Topic | Status |
+|---|---|---|
+| `week-1-claim-extractor/` | Spring Boot 3.5 + Spring AI 1.0 + LM Studio: Structured `ClaimIntakeDto` extraction, prompt-injection guardrails, deterministic Java triage & JUnit tests | Completed (see `WEEK-1-NOTES.md` & `docs/week1-steps-1-to-5-architecture.jpg`) |
+| `week-2-policy-rag/` | Enterprise RAG over Insurance Policies with Docker PostgreSQL (`pgvector`) + `policyId` metadata isolation | In Progress (Step 1 `docker-compose.yml` ready) |
+
+## Quick Start
+### Week 1
+```powershell
+cd week-1-claim-extractor
+mvn test
+mvn spring-boot:run
+```
+
+### Week 2 (Start pgvector)
+```powershell
+cd week-2-policy-rag
+docker compose up -d
+```

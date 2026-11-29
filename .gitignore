@@ -1,0 +1,22 @@
+# Maven build outputs
+**/target/
+*.jar
+*.war
+*.ear
+
+# Logs
+*.log
+
+# IDEs & OS
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
+
+# Local env/secrets (never commit API keys)
+.env
+.env.local

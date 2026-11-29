@@ -1,0 +1,16 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: week-1-claim-extractor
+  ai:
+    openai:
+      # Points to your local LM Studio OpenAI-compatible server
+      base-url: http://127.0.0.1:1234
+      # LM Studio ignores the key locally, but Spring AI requires a non-empty value
+      api-key: lm-studio
+      chat:
+        options:
+          model: qwen2.5-vl-7b-instruct
+          temperature: 0.0
