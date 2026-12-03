@@ -1,0 +1,16 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: week-3-claims-agent
+  ai:
+    openai:
+      # Local LM Studio OpenAI-compatible server
+      base-url: http://127.0.0.1:1234
+      api-key: lm-studio
+      chat:
+        options:
+          # Must be a tool-calling capable model (qwen2.5-7b-instruct)
+          model: qwen2.5-7b-instruct
+          temperature: 0.0
