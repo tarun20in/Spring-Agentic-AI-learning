@@ -28,9 +28,9 @@ public class InsuranceReadTools {
         this.claimsRepository = claimsRepository;
     }
 
-    @Tool(description = "Look up live insurance policy details including holder name, ACTIVE or LAPSED status, deductible, and coverage limit by policy ID (e.g., POL-88412)")
+    @Tool(description = "Look up live insurance policy details including holder name, ACTIVE or LAPSED status, deductible, and coverage limit by policy ID")
     public Map<String, Object> getPolicyStatus(
-            @ToolParam(description = "Insurance policy identifier, e.g., POL-88412") String policyId) {
+            @ToolParam(description = "Exact policy ID provided by the user in format POL-XXXXX (must not be guessed)") String policyId) {
 
         log.info(">>> [TOOL EXECUTED] getPolicyStatus(policyId={})", policyId);
 
@@ -50,9 +50,9 @@ public class InsuranceReadTools {
                 ));
     }
 
-    @Tool(description = "Fetch the live status, claimed amount, policy ID, and assigned adjuster for an insurance claim ID (e.g., CLM-101)")
+    @Tool(description = "Fetch the live status, claimed amount, policy ID, and assigned adjuster for an insurance claim ID")
     public Map<String, Object> getClaimStatus(
-            @ToolParam(description = "Insurance claim identifier, e.g., CLM-101") String claimId) {
+            @ToolParam(description = "Exact claim ID provided by the user in format CLM-XXX (must not be guessed)") String claimId) {
 
         log.info(">>> [TOOL EXECUTED] getClaimStatus(claimId={})", claimId);
 

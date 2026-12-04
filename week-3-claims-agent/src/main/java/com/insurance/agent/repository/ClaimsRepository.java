@@ -11,8 +11,10 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Simulated core transactional insurance database (in production: JPA / Oracle / PostgreSQL).
- * Seeded with the same personas from Week 1 & Week 2 so all 3 weeks tell one cohesive story.
+ * Simulated core transactional insurance database (in production: JPA / Oracle
+ * / PostgreSQL).
+ * Seeded with the same personas from Week 1 & Week 2 so all 3 weeks tell one
+ * cohesive story.
  */
 @Repository
 public class ClaimsRepository {
@@ -55,12 +57,14 @@ public class ClaimsRepository {
     }
 
     public Optional<PolicyRecord> findPolicyById(String policyId) {
-        if (policyId == null) return Optional.empty();
+        if (policyId == null)
+            return Optional.empty();
         return Optional.ofNullable(policies.get(policyId.trim().toUpperCase()));
     }
 
     public Optional<ClaimRecord> findClaimById(String claimId) {
-        if (claimId == null) return Optional.empty();
+        if (claimId == null)
+            return Optional.empty();
         return Optional.ofNullable(claims.get(claimId.trim().toUpperCase()));
     }
 

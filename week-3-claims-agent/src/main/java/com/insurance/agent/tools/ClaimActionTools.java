@@ -13,14 +13,15 @@ import java.math.BigDecimal;
 import java.util.Map;
 
 /**
- * Step 4: Write / Action @Tool methods — strictly segregated from InsuranceReadTools.
+ * Step 4: Write / Action @Tool methods — strictly segregated from
+ * InsuranceReadTools.
  *
  * Enterprise Guardrail:
  * The LLM can REQUEST a payout decision by calling this tool,
  * but deterministic Java code ALWAYS enforces financial & compliance limits:
- *   1) LAPSED policy     -> REJECTED_POLICY_LAPSED
- *   2) Amount > 50,000   -> PENDING_HUMAN_ADJUSTER (Human-in-the-Loop)
- *   3) ACTIVE & <=50,000 -> AUTO_APPROVED_FOR_PAYOUT
+ * 1) LAPSED policy -> REJECTED_POLICY_LAPSED
+ * 2) Amount > 50,000 -> PENDING_HUMAN_ADJUSTER (Human-in-the-Loop)
+ * 3) ACTIVE & <=50,000 -> AUTO_APPROVED_FOR_PAYOUT
  */
 @Component
 public class ClaimActionTools {
@@ -34,11 +35,18 @@ public class ClaimActionTools {
         this.claimsRepository = claimsRepository;
     }
 
-    @Tool(description = "Submit a claim for payout approval. Enforces enterprise insurance guardrails: rejects lapsed policies, escalates claims above 50,000 INR to a human adjuster, and auto-approves eligible active claims up to 50,000 INR.")
+    @Tool(description = "Submit a claim for payout approval. Requires an explicit claimId provided by the user. Enforces enterprise guardrails: rejects lapsed policies, escalates claims above 50,000 INR to a human adjuster, and auto-approves eligible active claims up to 50,000 INR.")
     public Map<String, Object> requestPayoutApproval(
-            @ToolParam(description = "Insurance claim identifier, e.g., CLM-101") String claimId) {
+            @ToolParam(description = "Exact claim ID provided by the user in format CLM-XXX (must not be guessed)") String claimId) {
 
         log.info(">>> [WRITE TOOL EXECUTED] requestPayoutApproval(claimId={})", claimId);
+
+        if (claimId == null || !claimId.trim().toUpperCase().matches("^CLM-\\d{3,6}$")) {
+            return Map.of(
+                    "found", false,
+                    "message", "Invalid or missing Claim ID. Please ask the customer for a valid Claim ID (format CLM-XXX)."
+            );
+        }
 
         ClaimRecord claim = claimsRepository.findClaimById(claimId).orElse(null);
         if (claim == null) {
@@ -60,8 +68,7 @@ public class ClaimActionTools {
                     "policyStatus", policy.status(),
                     "decision", rejected.status(),
                     "approvedPayoutInr", BigDecimal.ZERO,
-                    "reason", "Payout rejected: policy " + policy.policyId() + " is " + policy.status() + "."
-            );
+                    "reason", "Payout rejected: policy " + policy.policyId() + " is " + policy.status() + ".");
         }
 
         // Guardrail 2: Human-in-the-Loop mandatory above INR 50,000
@@ -77,8 +84,7 @@ public class ClaimActionTools {
                     "assignedAdjuster", escalated.assignedAdjuster(),
                     "reason", "Claimed amount (" + claim.claimedAmountInr()
                             + " INR) exceeds the 50,000 INR auto-approval limit. Routed to human adjuster "
-                            + escalated.assignedAdjuster() + " for manual review."
-            );
+                            + escalated.assignedAdjuster() + " for manual review.");
         }
 
         // Guardrail 3: Eligible for safe auto-approval (ACTIVE policy & <= 50,000 INR)
@@ -92,8 +98,7 @@ public class ClaimActionTools {
                 "deductibleInr", policy.deductibleInr(),
                 "approvedPayoutInr", netPayout,
                 "decision", approved.status(),
-                "reason", "Policy is ACTIVE and claim is within the 50,000 INR auto-approval threshold."
-        );
+                "reason", "Policy is ACTIVE and claim is within the 50,000 INR auto-approval threshold.");
     }
 
     private ClaimRecord updateStatus(ClaimRecord claim, String newStatus) {
@@ -104,8 +109,7 @@ public class ClaimActionTools {
                 claim.claimedAmountInr(),
                 newStatus,
                 claim.assignedAdjuster(),
-                claim.summary()
-        );
+                claim.summary());
         return claimsRepository.saveClaim(updated);
     }
 }
