@@ -1,0 +1,75 @@
+{
+  "info": {
+    "name": "AI-ML Learn — Week 3 Claims Agent (:8082)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Step 1 — Raw LM Studio tool_calls",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://127.0.0.1:1234/v1/chat/completions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"qwen2.5-7b-instruct\",\n  \"temperature\": 0.0,\n  \"tool_choice\": \"auto\",\n  \"messages\": [\n    { \"role\": \"system\", \"content\": \"You are an insurance claims assistant. Always use the provided tools to look up live claim status.\" },\n    { \"role\": \"user\", \"content\": \"Can you check the live status of my claim CLM-101?\" }\n  ],\n  \"tools\": [\n    {\n      \"type\": \"function\",\n      \"function\": {\n        \"name\": \"getClaimStatus\",\n        \"description\": \"Fetch the live status and assigned adjuster for an insurance claim ID\",\n        \"parameters\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"claimId\": { \"type\": \"string\", \"description\": \"Claim identifier, e.g., CLM-101\" }\n          },\n          \"required\": [\"claimId\"]\n        }\n      }\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 2 — View Live Policies & Claims",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/api/v1/agent/data"
+      }
+    },
+    {
+      "name": "Step 3a — Multi-Tool Chaining (CLM-101)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8082/api/v1/agent/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Check my claim CLM-101, tell me if its policy is active, and calculate how much I pay out of pocket vs how much the insurer pays.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 3b — Lapsed Policy Check (POL-99100)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8082/api/v1/agent/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"For policy POL-99100, if my repair estimate is 250000 INR, how much will the insurer pay?\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 3c — Single Claim Lookup (CLM-102)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8082/api/v1/agent/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Who is the assigned adjuster for claim CLM-102 and what is its current status?\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 3d — Unknown Claim ID (CLM-999)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8082/api/v1/agent/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"What is the status of claim CLM-999?\"\n}"
+        }
+      }
+    }
+  ]
+}
