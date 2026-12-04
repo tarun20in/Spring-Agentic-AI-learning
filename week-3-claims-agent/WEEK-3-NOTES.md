@@ -51,6 +51,48 @@ EXTERNAL MCP CLIENTS (Claude / Cursor / Other Spring Apps / LM Studio mcp.json):
 
 ---
 
+## 2B. MCP Server & Client Quick Reference (How Clients Connect)
+
+### 1. Live SSE Protocol Flow
+1. Client opens `GET http://127.0.0.1:8082/sse` → Server returns `event: endpoint` + `data: /mcp/message?sessionId=<uuid>`.
+2. Client sends JSON-RPC `POST /mcp/message?sessionId=<uuid>`:
+   - `initialize` → Server advertises `insurance-claims-mcp-server` v1.0.0 (`tools` capability).
+   - `tools/list` → Auto-discovers all 4 `@Tool` JSON schemas (`getPolicyStatus`, `getClaimStatus`, `calculateOutOfPocket`, `requestPayoutApproval`).
+   - `tools/call` → Executes the Java method on `:8082`, writes to `ToolAuditService`, and streams the result back over `/sse`.
+
+### 2. Connecting Another Spring Boot Microservice (MCP Client)
+Add `spring-ai-starter-mcp-client` in the client microservice's `pom.xml`, configure `application.yml`:
+```yaml
+spring:
+  ai:
+    mcp:
+      client:
+        sse:
+          connections:
+            claims-server:
+              url: http://localhost:8082
+```
+Then inject `ToolCallbackProvider` into `ChatClient.defaultToolCallbacks(mcpTools)` — **zero shared JARs or duplicated tool code**.
+
+### 3. Connecting LM Studio as an MCP Client (`mcp.json`)
+While `week-3-claims-agent` is running on port `8082`, add to LM Studio's `mcp.json` and toggle `insurance-claims` **ON** via the chat hammer icon:
+```json
+{
+  "mcpServers": {
+    "insurance-claims": {
+      "url": "http://127.0.0.1:8082/sse"
+    }
+  }
+}
+```
+
+### 4. Production / ARB Security Checklist for MCP
+- Protect `/sse` and `/mcp/message` with **OAuth2 / JWT / mTLS** (Spring Security).
+- Enforce **RBAC scopes** separating read-only tools (`claims:read`) from mutating tools (`claims:write`), and verify `claim.ownerId().equals(jwtUser)` in Java.
+- Behind Kubernetes Ingress / Load Balancers, enable **sticky sessions** for `/sse` or adopt MCP's stateless **Streamable HTTP** transport.
+
+---
+
 ## 3. Enterprise Architect Bonus: LangChain, LangGraph & AI FinOps
 - **LangChain vs. Spring AI vs. LangChain4j:** Python LangChain ≈ Java Spring AI / LangChain4j. Standardize on **Spring AI** for Spring Boot microservices (auto-config, Micrometer, MCP); consider **LangChain4j** only for non-Spring runtimes or complex multi-agent graphs.
 - **AI Agent vs. LangGraph:**
