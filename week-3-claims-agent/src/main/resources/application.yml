@@ -14,3 +14,8 @@ spring:
           # Must be a tool-calling capable model (qwen2.5-7b-instruct)
           model: qwen2.5-7b-instruct
           temperature: 0.0
+    mcp:
+      server:
+        name: insurance-claims-mcp-server
+        version: 1.0.0
+        type: SYNC

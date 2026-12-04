@@ -14,6 +14,8 @@ Hands-on 4-week local AI/ML engineering lab tailored for an Enterprise Java Arch
 |---|---|---|
 | `week-1-claim-extractor/` | Spring Boot 3.5 + Spring AI 1.0 + LM Studio: Structured `ClaimIntakeDto` extraction, prompt-injection guardrails, deterministic Java triage & JUnit tests | Completed (see `WEEK-1-NOTES.md` & `docs/week1-steps-1-to-5-architecture.jpg`) |
 | `week-2-policy-rag/` | Enterprise RAG over Insurance Policies (`.txt` + 40-page `.pdf`) with Docker PostgreSQL (`pgvector`), `QuestionAnswerAdvisor` & `policyId` metadata isolation | Completed (see `WEEK-2-NOTES.md` & `docs/week2-steps-1-to-5-architecture.jpg`) |
+| `week-3-claims-agent/` | Spring AI Tool Calling (`@Tool`), Read/Write segregation, Human-in-the-Loop payout guardrails, `ChatMemory`, `/audit` trail & live **MCP Server (`/sse`)** | Completed (see `WEEK-3-NOTES.md` & `docs/week3-steps-1-to-5-architecture.jpg`) |
+| `enterprise-docs/` | Management Executive Proposal + ARB Architecture Design Document (ADRs, Security, FinOps) | Completed |
 
 ## Quick Start
 ### Week 1
