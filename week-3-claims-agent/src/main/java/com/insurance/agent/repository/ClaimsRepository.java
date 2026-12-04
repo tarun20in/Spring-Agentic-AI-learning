@@ -47,6 +47,11 @@ public class ClaimsRepository {
                 "CLM-103", "POL-99100", "Amit Verma",
                 new BigDecimal("250000"), "ESCALATED_SENIOR_ADJUSTER", "Ananya Deshmukh",
                 "Expressway rear-end collision with passenger shoulder injury."));
+
+        claims.put("CLM-104", new ClaimRecord(
+                "CLM-104", "POL-88412", "Rajesh Sharma",
+                new BigDecimal("120000"), "UNDER_REVIEW", "Meera Joshi",
+                "Major front-end collision requiring bumper, radiator, and headlight assembly replacement."));
     }
 
     public Optional<PolicyRecord> findPolicyById(String policyId) {

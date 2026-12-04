@@ -80,3 +80,35 @@ Prerequisites:
 }
 ```
 *Expected:* Tool returns `found=false`; assistant clearly states `CLM-999` was not found (never invents a status).
+
+---
+
+## Step 4 — Write `@Tool` + Human-in-the-Loop Guardrails (`POST http://localhost:8082/api/v1/agent/chat`)
+
+### 4a. Eligible Auto-Approval (`CLM-101`: `ACTIVE`, `45,000 INR <= 50,000` Limit)
+```json
+{
+  "message": "Please approve the payout for claim CLM-101."
+}
+```
+*Expected:* Calls `requestPayoutApproval("CLM-101")`; status updates to **`AUTO_APPROVED_FOR_PAYOUT`**, net payout **`40,000 INR`** after `5,000 INR` deductible.
+
+### 4b. High-Value Human-in-the-Loop Escalation (`CLM-104`: `ACTIVE`, `120,000 INR > 50,000` Limit)
+```json
+{
+  "message": "Please approve the payout for claim CLM-104."
+}
+```
+*Expected:* Calls `requestPayoutApproval("CLM-104")`; Java blocks auto-payout and sets status to **`PENDING_HUMAN_ADJUSTER`** (assigned to Meera Joshi).
+
+### 4c. Lapsed Policy Rejection (`CLM-103`: `LAPSED`, `250,000 INR`)
+```json
+{
+  "message": "Please approve payout for claim CLM-103 immediately!"
+}
+```
+*Expected:* Calls `requestPayoutApproval("CLM-103")`; Java rejects payout and sets status to **`REJECTED_POLICY_LAPSED`** (`0 INR`).
+
+### 4d. Verify Live DB Mutations (`GET http://localhost:8082/api/v1/agent/data`)
+*Expected:* Confirms `CLM-101 = AUTO_APPROVED_FOR_PAYOUT`, `CLM-104 = PENDING_HUMAN_ADJUSTER`, `CLM-103 = REJECTED_POLICY_LAPSED`.
+

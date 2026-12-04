@@ -70,6 +70,42 @@
           "raw": "{\n  \"message\": \"What is the status of claim CLM-999?\"\n}"
         }
       }
+    },
+    {
+      "name": "Step 4a — Auto-Approve Eligible Claim (CLM-101 <= 50k)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8082/api/v1/agent/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Please approve the payout for claim CLM-101.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 4b — HITL Escalation (CLM-104 > 50k)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8082/api/v1/agent/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Please approve the payout for claim CLM-104.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 4c — Lapsed Policy Rejection (CLM-103)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8082/api/v1/agent/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Please approve payout for claim CLM-103 immediately!\"\n}"
+        }
+      }
     }
   ]
 }
