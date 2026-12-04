@@ -106,6 +106,61 @@
           "raw": "{\n  \"message\": \"Please approve payout for claim CLM-103 immediately!\"\n}"
         }
       }
+    },
+    {
+      "name": "Step 4e — Missing Claim ID (Zero Hallucination Check)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8082/api/v1/agent/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"blank-test-1\",\n  \"message\": \"Please approve the payout for claim \"\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 5a — ChatMemory Turn 1 (rajesh-session-1: Check CLM-101)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8082/api/v1/agent/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"rajesh-session-1\",\n  \"message\": \"Check the status of my claim CLM-101.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 5b — ChatMemory Turn 2 (rajesh-session-1: Approve 'it')",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8082/api/v1/agent/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"rajesh-session-1\",\n  \"message\": \"Great, please approve the payout for it now!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 5c — Session Isolation (priya-session-2: Approve 'it')",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8082/api/v1/agent/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"priya-session-2\",\n  \"message\": \"Please approve the payout for it now!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 5d — View Compliance Tool Audit Trail",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/api/v1/agent/audit"
+      }
     }
   ]
 }

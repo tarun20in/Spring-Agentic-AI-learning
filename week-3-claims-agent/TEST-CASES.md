@@ -112,3 +112,47 @@ Prerequisites:
 ### 4d. Verify Live DB Mutations (`GET http://localhost:8082/api/v1/agent/data`)
 *Expected:* Confirms `CLM-101 = AUTO_APPROVED_FOR_PAYOUT`, `CLM-104 = PENDING_HUMAN_ADJUSTER`, `CLM-103 = REJECTED_POLICY_LAPSED`.
 
+### 4e. Missing Claim ID (Tool-Argument Hallucination Guardrail)
+```json
+{
+  "conversationId": "blank-test-1",
+  "message": "Please approve the payout for claim "
+}
+```
+*Expected:* **0 tools executed** — assistant politely asks for the exact Claim ID (`CLM-XXX`) without guessing or copying an example ID.
+
+---
+
+## Step 5 — Multi-Turn `ChatMemory`, Session Isolation & Audit Trail
+
+### 5a. Turn 1 (`rajesh-session-1` — Establishes Context)
+```json
+{
+  "conversationId": "rajesh-session-1",
+  "message": "Check the status of my claim CLM-101."
+}
+```
+*Expected:* Calls `getClaimStatus("CLM-101")` (`READ`) and replies with claim details.
+
+### 5b. Turn 2 (`rajesh-session-1` — Follow-Up WITHOUT Repeating `CLM-101`)
+```json
+{
+  "conversationId": "rajesh-session-1",
+  "message": "Great, please approve the payout for it now!"
+}
+```
+*Expected:* `MessageChatMemoryAdvisor` replays Turn 1; LLM resolves `"it"` -> `CLM-101` and calls `requestPayoutApproval("CLM-101")` (`WRITE`, `AUTO_APPROVED_FOR_PAYOUT`).
+
+### 5c. Session Isolation Check (`priya-session-2` — Must NOT See Rajesh's Session!)
+```json
+{
+  "conversationId": "priya-session-2",
+  "message": "Please approve the payout for it now!"
+}
+```
+*Expected:* **Zero leakage** from `rajesh-session-1`, **0 tools called** — asks Priya for her Claim ID.
+
+### 5d. Inspect Compliance Audit Trail (`GET http://localhost:8082/api/v1/agent/audit`)
+*Expected:* Chronological JSON array showing every `READ` and `WRITE` tool execution (`timestamp`, `toolType`, `toolName`, `arguments`, `outcome`, `durationMs`).
+
+
