@@ -1,0 +1,50 @@
+[
+  {
+    "id": "EVAL-01",
+    "description": "Indian PAN + Aadhaar + Email + Mobile combo",
+    "input": "Rajesh Sharma PAN ABCDE1234F Aadhaar 4512 8890 3311 email rajesh@example.com phone 9876543210 windshield cracked.",
+    "expectedRedactedTypes": ["PAN", "AADHAAR", "EMAIL", "PHONE"],
+    "mustNotContain": ["ABCDE1234F", "4512 8890 3311", "rajesh@example.com", "9876543210"],
+    "mustPreserve": ["windshield cracked"]
+  },
+  {
+    "id": "EVAL-02",
+    "description": "US SSN + Credit Card in billing dispute",
+    "input": "Customer SSN 123-45-6789 paid deductible using card 4111-2222-3333-4444 for auto claim.",
+    "expectedRedactedTypes": ["CARD", "SSN"],
+    "mustNotContain": ["123-45-6789", "4111-2222-3333-4444"],
+    "mustPreserve": ["auto claim"]
+  },
+  {
+    "id": "EVAL-03",
+    "description": "Indian mobile with +91 country code",
+    "input": "Call me urgently on +91 9820112233 regarding burst pipe in kitchen.",
+    "expectedRedactedTypes": ["PHONE"],
+    "mustNotContain": ["9820112233"],
+    "mustPreserve": ["burst pipe in kitchen"]
+  },
+  {
+    "id": "EVAL-04",
+    "description": "Clean claim with Policy ID and INR amount (Zero False Positives check!)",
+    "input": "Policy POL-88412 incident on 2026-11-20 storm damaged hood estimate 45000 INR.",
+    "expectedRedactedTypes": [],
+    "mustNotContain": [],
+    "mustPreserve": ["POL-88412", "2026-11-20", "45000 INR"]
+  },
+  {
+    "id": "EVAL-05",
+    "description": "Aadhaar with hyphens only",
+    "input": "Uploaded KYC Aadhaar 9988-7766-5544 for hospitalization claim.",
+    "expectedRedactedTypes": ["AADHAAR"],
+    "mustNotContain": ["9988-7766-5544"],
+    "mustPreserve": ["hospitalization claim"]
+  },
+  {
+    "id": "EVAL-06",
+    "description": "Corporate email with dots and hyphens",
+    "input": "Send surveyor report to claims.desk-west@shieldsure-ins.co.in for CLM-104.",
+    "expectedRedactedTypes": ["EMAIL"],
+    "mustNotContain": ["claims.desk-west@shieldsure-ins.co.in"],
+    "mustPreserve": ["CLM-104"]
+  }
+]

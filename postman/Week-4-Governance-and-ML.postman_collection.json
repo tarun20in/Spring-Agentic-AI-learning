@@ -1,0 +1,58 @@
+{
+  "info": {
+    "name": "AI-ML Learn — Week 4 Governance & Classic ML (:8083 / :8000)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. PII-Masked Claim Summary (Java :8083 -> LM Studio)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8083/api/v1/governance/summarize",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Hi, I am Rajesh Sharma (PAN ABCDE1234F, Aadhaar 4512 8890 3311). Contact me at rajesh.sharma@example.com or 9876543210. My Honda City windshield cracked in a hailstorm on 2026-11-28, garage estimate 45000 INR.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Micrometer PII Redaction Counter",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8083/actuator/metrics/insurance.pii.redactions.total"
+      }
+    },
+    {
+      "name": "3. Spring AI Token Usage FinOps Metric",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8083/actuator/metrics/gen_ai.client.token.usage"
+      }
+    },
+    {
+      "name": "4. Hybrid Fraud Score — HIGH RISK (Java :8083 -> Python XGBoost+SHAP :8000)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8083/api/v1/governance/score-fraud",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"policy_age_days\": 5,\n  \"claim_amount_inr\": 320000,\n  \"prior_claims_count\": 3,\n  \"incident_hour\": 2,\n  \"police_report_filed\": 0,\n  \"high_risk_garage\": 1,\n  \"vehicle_age_years\": 8,\n  \"injury_claimed\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Hybrid Fraud Score — LOW RISK (Java :8083 -> Python XGBoost+SHAP :8000)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8083/api/v1/governance/score-fraud",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"policy_age_days\": 720,\n  \"claim_amount_inr\": 35000,\n  \"prior_claims_count\": 0,\n  \"incident_hour\": 14,\n  \"police_report_filed\": 1,\n  \"high_risk_garage\": 0,\n  \"vehicle_age_years\": 3,\n  \"injury_claimed\": 0\n}"
+        }
+      }
+    }
+  ]
+}
