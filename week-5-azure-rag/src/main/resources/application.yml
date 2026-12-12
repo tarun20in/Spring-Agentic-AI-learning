@@ -1,0 +1,28 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: week-5-azure-rag
+
+  ai:
+    azure:
+      openai:
+        endpoint: ${AZURE_OPENAI_ENDPOINT:https://aoai-tarun-learn.openai.azure.com/}
+        api-key: ${AZURE_OPENAI_KEY}
+        chat:
+          options:
+            deployment-name: gpt-4.1-mini
+            temperature: 0.0
+        embedding:
+          options:
+            deployment-name: text-embedding-ada-002
+
+    vectorstore:
+      azure:
+        url: ${AZURE_SEARCH_ENDPOINT:https://aisearch-tarun-learn.search.windows.net}
+        api-key: ${AZURE_SEARCH_KEY}
+        index-name: insurance-wordings-index
+        initialize-schema: true
+        default-top-k: 4
+        default-similarity-threshold: 0.5

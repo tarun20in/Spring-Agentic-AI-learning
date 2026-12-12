@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "AI-ML Learn — Week 5 Azure Cloud RAG (:8084)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Azure Health Check (OpenAI + AI Search)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8084/api/v1/azure/health"
+      }
+    },
+    {
+      "name": "2. Ingest Normalized Wordings to Azure AI Search",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8084/api/v1/azure/ingest"
+      }
+    },
+    {
+      "name": "3. Raw Azure Search — C-Section (HEALTH_FAMILY_2026)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8084/api/v1/azure/search?query=My%20baby%20is%20being%20born%20next%20month%20how%20much%20does%20C-section%20cover&productWordingId=HEALTH_FAMILY_2026&topK=2"
+      }
+    },
+    {
+      "name": "4a. Ask Azure RAG — Health C-Section (POL-HEALTH-99)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8084/api/v1/azure/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"policyId\": \"POL-HEALTH-99\",\n  \"question\": \"My wife is having a C-section delivery next month. Are we covered and how much?\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4b. Ask Azure RAG — Auto Storm Tree Branch (POL-88412)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8084/api/v1/azure/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"policyId\": \"POL-88412\",\n  \"question\": \"A storm knocked a tree branch onto my windshield. Am I covered and what is my deductible?\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4c. Ask Azure RAG — Cross-Wording Isolation (NOT_FOUND_IN_POLICY)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8084/api/v1/azure/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"policyId\": \"POL-88412\",\n  \"question\": \"My kitchen pipe burst and ruined my wooden cabinets. Am I covered?\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4d. Ask Azure RAG — Lapsed Policy Guardrail (POL-99100)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8084/api/v1/azure/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"policyId\": \"POL-99100\",\n  \"question\": \"A storm tree branch shattered my windshield. Am I covered?\"\n}"
+        }
+      }
+    }
+  ]
+}
